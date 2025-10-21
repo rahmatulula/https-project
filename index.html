@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penerapan HTTPS & TLS pada Aplikasi Web Cloud</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #f2f2f2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      width: 380px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    h1 {
+      font-size: 1.6em;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    p {
+      font-size: 0.95em;
+      color: #dcdcdc;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 0.95em;
+    }
+
+    input:focus {
+      border: 2px solid #00bcd4;
+    }
+
+    button {
+      width: 100%;
+      background: linear-gradient(to right, #00bcd4, #2196f3);
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #2196f3, #00bcd4);
+    }
+
+    .success-screen {
+      display: none;
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .checkmark {
+      font-size: 60px;
+      color: #00e676;
+      margin-bottom: 10px;
+    }
+
+    .success-screen h2 {
+      font-size: 1.5em;
+      color: #fff;
+    }
+
+    .success-screen p {
+      color: #b8c7d1;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 20px;
+      font-size: 0.8em;
+      color: #bbb;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .back-btn {
+      margin-top: 20px;
+      background: linear-gradient(to right, #455a64, #607d8b);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: linear-gradient(to right, #607d8b, #455a64);
+    }
+
+    .lock {
+  font-size: 45px;
+  margin-bottom: 15px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Form awal -->
+  <div class="card" id="formCard">
+    <div class="lock">🔒</div>
+    <h1>Formulir Keamanan Data</h1>
+    <p>Masukkan nama dan email Anda untuk memverifikasi koneksi aman dengan HTTPS & TLS.</p>
+
+    <input type="text" id="name" placeholder="Masukkan nama lengkap Anda">
+    <input type="email" id="email" placeholder="Masukkan email Anda">
+    <button onclick="sendData()">Kirim Data</button>
+  </div>
+
+  <!-- Tampilan sukses -->
+  <div class="card success-screen" id="successScreen">
+    <div class="checkmark">✅</div>
+    <h2>Data Berhasil Dikirim</h2>
+    <p>
+      Terima kasih, <strong id="displayName"></strong>.<br>
+      Data Anda telah berhasil dikirim dan disimpan dengan aman melalui koneksi terenkripsi HTTPS (TLS 1.3).<br><br>
+      Sertifikat valid dari <strong>Let's Encrypt</strong> aktif pada domain ini.
+    </p>
+    <button class="back-btn" onclick="goBack()">⬅️ Kembali ke Halaman Awal</button>
+  </div>
+
+  <footer>© 2025 | Penerapan HTTPS & TLS pada Aplikasi Web Cloud</footer>
+
+  <script>
+    function sendData() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+
+      if (!name || !email) {
+        alert("Harap isi nama dan email terlebih dahulu.");
+        return;
+      }
+
+      // Simulasikan penyimpanan sukses
+      document.getElementById("displayName").innerText = name;
+
+      // Ganti tampilan ke layar sukses
+      document.getElementById("formCard").style.display = "none";
+      document.getElementById("successScreen").style.display = "block";
+    }
+
+    function goBack() {
+      // Kembali ke form
+      document.getElementById("formCard").style.display = "block";
+      document.getElementById("successScreen").style.display = "none";
+
+      // Kosongkan input
+      document.getElementById("name").value = "";
+      document.getElementById("email").value = "";
+    }
+  </script>
+</body>
+</html>
